@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viking Beer — Nhà Hàng Bia Thủ Công</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9922A;
+      --gold-light: #E8B84B;
+      --gold-pale: #F5DFA0;
+      --dark: #0D0B08;
+      --dark-2: #181410;
+      --dark-3: #221E18;
+      --cream: #F2ECD8;
+      --muted: #7A6F5E;
+      --text: #D4C9B0;
+      --white: #FAFAF8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 72px;
+      background: rgba(13,11,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,146,42,0.15);
+      transition: background 0.4s;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--muted); font-style: italic; font-size: 0.75rem; display: block; letter-spacing: 0.25em; text-transform: uppercase; }
+
+    nav { display: flex; gap: 2.5rem; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.35s ease;
+    }
+    nav a:hover { color: var(--gold-light); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--dark) !important;
+      padding: 0.55rem 1.4rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      border-radius: 2px;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+
+    /* ── SLIDER / HERO ── */
+    #home {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider {
+      display: flex;
+      height: 100%;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100vw;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      transition: transform 8s ease;
+    }
+    .slide.active .slide-bg { transform: scale(1); }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(13,11,8,0.78) 35%, rgba(13,11,8,0.3) 100%);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 10vw;
+      max-width: 720px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s 0.3s, transform 0.7s 0.3s;
+    }
+    .slide.active .slide-content { opacity: 1; transform: translateY(0); }
+
+    .slide-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .slide-tag::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    .slide-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .slide-content h1 em { color: var(--gold-light); font-style: italic; }
+
+    .slide-content p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text);
+      max-width: 480px;
+      margin-bottom: 2.4rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.85rem 2.2rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.3s, gap 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); gap: 1.1rem; }
+    .btn-primary svg { width: 16px; height: 16px; }
+
+    /* slider controls */
+    .slider-nav {
+      position: absolute;
+      bottom: 3rem; left: 10vw;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .dot {
+      width: 28px; height: 2px;
+      background: rgba(201,146,42,0.35);
+      cursor: pointer;
+      transition: background 0.3s, width 0.3s;
+    }
+    .dot.active { background: var(--gold); width: 52px; }
+
+    .slider-arrows {
+      position: absolute;
+      bottom: 2.7rem; right: 10vw;
+      z-index: 10;
+      display: flex; gap: 0.75rem;
+    }
+    .arrow {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(201,146,42,0.4);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--gold);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .arrow:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+    .arrow svg { width: 18px; height: 18px; }
+
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 3.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+      z-index: 5;
+    }
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 10vw; }
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .section-title em { color: var(--gold-light); font-style: italic; }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    /* ── ABOUT SECTION ── */
+    #about {
+      background: var(--dark-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--dark-3);
+      border: 1px solid rgba(201,146,42,0.12);
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(20%) brightness(0.85);
+      transition: transform 8s ease;
+    }
+    .about-img-main:hover img { transform: scale(1.04); }
+
+    .about-badge {
+      position: absolute;
+      bottom: -2rem; right: -2rem;
+      width: 130px; height: 130px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(201,146,42,0.35);
+    }
+    .about-badge .num { font-size: 2.4rem; line-height: 1; font-weight: 700; }
+    .about-badge .sub { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.2rem; }
+
+    .about-text p {
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 0.97rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(201,146,42,0.15);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── MENU HIGHLIGHTS ── */
+    #menu-highlight {
+      background: var(--dark);
+      text-align: center;
+    }
+    #menu-highlight .section-tag { justify-content: center; }
+    #menu-highlight .section-tag::before { display: none; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      margin-top: 4rem;
+      background: rgba(201,146,42,0.1);
+      border: 1px solid rgba(201,146,42,0.1);
+    }
+
+    .menu-card {
+      background: var(--dark-2);
+      padding: 2.5rem 2rem;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+      cursor: pointer;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,146,42,0.06), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .menu-card:hover { background: var(--dark-3); }
+    .menu-card:hover::before { opacity: 1; }
+
+    .menu-card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .menu-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .menu-card .price {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .menu-card-num {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: rgba(201,146,42,0.05);
+      line-height: 1;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* ── BOOKING SECTION ── */
+    #booking {
+      background: var(--dark-3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .booking-info p {
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 0.97rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(201,146,42,0.1);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .info-list li:first-child { border-top: 1px solid rgba(201,146,42,0.1); }
+    .info-icon { color: var(--gold); font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+    .info-list strong { color: var(--white); display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.15rem; }
+
+    /* booking form */
+    .booking-form {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,146,42,0.15);
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .form-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--dark);
+      border: 1px solid rgba(201,146,42,0.2);
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      border-radius: 2px;
+      transition: border-color 0.3s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select option { background: var(--dark-2); }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+    .btn-submit:hover { background: var(--gold-light); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--dark);
+      text-align: center;
+    }
+    #testimonials .section-tag { justify-content: center; }
+    #testimonials .section-tag::before { display: none; }
+
+    .testimonial-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .testimonial-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,146,42,0.1);
+      padding: 2rem;
+      text-align: left;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.15;
+      position: absolute;
+      top: -0.5rem; left: 1.5rem;
+      line-height: 1;
+    }
+    .testimonial-card p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .reviewer { display: flex; align-items: center; gap: 0.8rem; }
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--dark);
+      flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 0.85rem; color: var(--white); }
+    .reviewer-stars { color: var(--gold); font-size: 0.7rem; margin-top: 0.15rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-2);
+      border-top: 1px solid rgba(201,146,42,0.12);
+      padding: 4rem 10vw 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(201,146,42,0.1);
+    }
+
+    .footer-brand .logo { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; max-width: 300px; }
+
+    .footer-col h4 {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-col p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── SUCCESS TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 1rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 2px;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s, transform 0.4s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── FADE IN ON SCROLL ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { gap: 1.5rem; }
+      #about, #booking { grid-template-columns: 1fr; gap: 3rem; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .testimonial-track { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-badge { bottom: -1rem; right: -1rem; width: 100px; height: 100px; }
+    }
+    @media (max-width: 600px) {
+      header { padding: 0 5vw; }
+      nav a:not(.nav-cta) { display: none; }
+      section { padding: 5rem 6vw; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .slider-arrows { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#home" class="logo">Viking Beer <span>Belgian Beer Lounge</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#booking" class="nav-cta">Đặt Bàn</a>
+  </nav>
+</header>
+
+<!-- HOME / HERO SLIDER -->
+<section id="home" style="padding:0">
+  <div class="slider" id="slider">
+
+    <div class="slide active">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1800&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Khai Trương · Hà Nội 2024</div>
+        <h1>Nơi Mỗi Ly Bia<br>Là Một <em>Câu Chuyện</em></h1>
+        <p>Thưởng thức bia thủ công nhập khẩu từ Bỉ, Đức và Tiệp Khắc trong không gian lounge sang trọng và ấm cúng giữa lòng thành phố.</p>
+        <a href="#booking" class="btn-primary">
+          Đặt Bàn Ngay
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1525268323446-0505b6fe7778?auto=format&fit=crop&w=1800&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Bộ Sưu Tập Độc Quyền</div>
+        <h1>Hơn 60 Dòng Bia<br><em>Thủ Công</em> Nhập Khẩu</h1>
+        <p>Từ bia trái cây Bỉ nhẹ độ đến Trappist đậm đà — mỗi chai là tinh hoa của nghệ nhân ủ bia hàng trăm năm tuổi nghề.</p>
+        <a href="#about" class="btn-primary">
+          Khám Phá Menu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1800&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Ẩm Thực & Ghép Đôi</div>
+        <h1>Bia Ngon Nhất Khi<br>Có <em>Người Bạn Đồng Hành</em></h1>
+        <p>Thực đơn Food Pairing được thiết kế riêng để nâng tầm hương vị từng loại bia — trải nghiệm ẩm thực khó quên.</p>
+        <a href="#booking" class="btn-primary">
+          Đặt Bàn Ngay
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slider-nav" id="sliderNav">
+    <div class="dot active" onclick="goTo(0)"></div>
+    <div class="dot" onclick="goTo(1)"></div>
+    <div class="dot" onclick="goTo(2)"></div>
+  </div>
+
+  <div class="slider-arrows">
+    <div class="arrow" onclick="prevSlide()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </div>
+    <div class="arrow" onclick="nextSlide()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Cuộn xuống</div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual fade-in">
+    <div class="about-img-main">
+      <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=900&q=80" alt="Không gian Viking Beer" />
+    </div>
+    <div class="about-badge">
+      <span class="num">5+</span>
+      <span class="sub">Năm<br>Kinh Nghiệm</span>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <div class="section-tag fade-in">Câu Chuyện Của Chúng Tôi</div>
+    <h2 class="section-title fade-in">Lounge Bia Bỉ <em>Đầu Tiên</em><br>Tại Hà Nội</h2>
+    <p class="fade-in" style="margin-top:1.5rem">
+      Viking Beer ra đời từ niềm đam mê với văn hóa bia thủ công châu Âu — nơi mỗi ly bia không chỉ là thức uống mà là hành trình cảm nhận qua từng giác quan.
+    </p>
+    <p class="fade-in">
+      Chúng tôi tin rằng bia ngon nhất khi được thưởng thức trong không gian đúng chất, với những người bạn tri kỷ. Đó là lý do Viking Beer được tạo ra — một góc lounge ấm cúng, nơi thời gian trôi chậm lại.
+    </p>
+    <div class="about-stats fade-in">
+      <div>
+        <span class="stat-num">60+</span>
+        <span class="stat-label">Dòng Bia</span>
+      </div>
+      <div>
+        <span class="stat-num">12</span>
+        <span class="stat-label">Quốc Gia</span>
+      </div>
+      <div>
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Đánh Giá</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- MENU HIGHLIGHTS -->
+<section id="menu-highlight">
+  <div class="section-tag fade-in">Thực Đơn Nổi Bật</div>
+  <h2 class="section-title fade-in">Tinh Hoa <em>Hương Vị</em></h2>
+  <p class="fade-in" style="color:var(--muted);max-width:500px;margin:1rem auto 0;font-size:0.9rem;line-height:1.8">
+    Mỗi món được lựa chọn kỹ lưỡng để tôn lên hương vị của từng dòng bia
+  </p>
+
+  <div class="menu-grid fade-in">
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🍺</span>
+      <span class="menu-card-num">01</span>
+      <h3>Bia Trái Cây Bỉ</h3>
+      <p>Bộ sưu tập Fruit Beers nhẹ nhàng từ Lindemans, Mort Subite — hương quả tươi ngọt thanh, lý tưởng để bắt đầu.</p>
+      <span class="price">Từ 75,000đ / Chai</span>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🏺</span>
+      <span class="menu-card-num">02</span>
+      <h3>Trappist & Abbey</h3>
+      <p>Chimay, Rochefort, Westmalle — những dòng bia dòng tu đậm đà, phức hợp, được ủ bởi các tu sĩ tại tu viện.</p>
+      <span class="price">Từ 120,000đ / Chai</span>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🥃</span>
+      <span class="menu-card-num">03</span>
+      <h3>Bia Đen Thủ Công</h3>
+      <p>Stout, Porter và Schwarzbier — hương cà phê, socola đắng quyện vào nhau, thích hợp cho những buổi tối chậm.</p>
+      <span class="price">Từ 90,000đ / Chai</span>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🧀</span>
+      <span class="menu-card-num">04</span>
+      <h3>Food Pairing</h3>
+      <p>Pho mai Bỉ, thịt nguội hun khói và các món ăn nhẹ Châu Âu được thiết kế riêng để ghép đôi hoàn hảo với bia.</p>
+      <span class="price">Từ 60,000đ / Phần</span>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">☕</span>
+      <span class="menu-card-num">05</span>
+      <h3>Cà Phê Đặc Sản</h3>
+      <p>Cà phê thủ công Việt Nam — Arabica Cầu Đất, Robusta Buôn Ma Thuột, pha phin truyền thống hoặc pour over.</p>
+      <span class="price">Từ 45,000đ / Ly</span>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🍹</span>
+      <span class="menu-card-num">06</span>
+      <h3>Cocktail & Mocktail</h3>
+      <p>Đặc biệt có Beer Cocktail sáng tạo kết hợp bia Bỉ với nguyên liệu tươi địa phương — chỉ có tại Viking Beer.</p>
+      <span class="price">Từ 85,000đ / Ly</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-info">
+    <div class="section-tag fade-in">Đặt Chỗ Trước</div>
+    <h2 class="section-title fade-in">Giữ Bàn <em>Ngay</em><br>Cho Buổi Tối<br>Đáng Nhớ</h2>
+    <p class="fade-in" style="margin-top:1.5rem">
+      Đặt bàn trước để chúng tôi chuẩn bị tốt nhất cho bạn. Chúng tôi sẽ xác nhận qua điện thoại trong vòng 30 phút.
+    </p>
+
+    <ul class="info-list fade-in">
+      <li>
+        <span class="info-icon">📍</span>
+        <div>
+          <strong>Địa chỉ</strong>
+          87 Đường Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội
+        </div>
+      </li>
+      <li>
+        <span class="info-icon">🕙</span>
+        <div>
+          <strong>Giờ mở cửa</strong>
+          10:00 SA — 23:30 CH · Tất cả các ngày trong tuần
+        </div>
+      </li>
+      <li>
+        <span class="info-icon">📞</span>
+        <div>
+          <strong>Hotline Đặt Bàn</strong>
+          0919 000 195
+        </div>
+      </li>
+      <li>
+        <span class="info-icon">✉️</span>
+        <div>
+          <strong>Email</strong>
+          hello@vikingbeer.vn
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="fade-in">
+    <div class="booking-form">
+      <div class="form-title">Đặt Bàn Online</div>
+      <div class="form-subtitle">Miễn phí · Xác nhận trong 30 phút</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Họ và Tên</label>
+          <input type="text" placeholder="Nguyễn Văn An" id="f-name" />
+        </div>
+        <div class="form-group">
+          <label>Số Điện Thoại</label>
+          <input type="tel" placeholder="0912 345 678" id="f-phone" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ngày</label>
+          <input type="date" id="f-date" />
+        </div>
+        <div class="form-group">
+          <label>Giờ</label>
+          <input type="time" id="f-time" min="10:00" max="22:30" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Số Người</label>
+        <select id="f-guests">
+          <option value="">Chọn số người...</option>
+          <option>1 người</option>
+          <option>2 người</option>
+          <option>3–4 người</option>
+          <option>5–8 người</option>
+          <option>9–15 người (nhóm lớn)</option>
+          <option>Trên 15 người (sự kiện)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Ghi Chú (không bắt buộc)</label>
+        <textarea placeholder="Ví dụ: sinh nhật, yêu cầu bàn riêng, dị ứng thực phẩm..." id="f-note"></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="submitBooking()">Xác Nhận Đặt Bàn →</button>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag fade-in">Khách Hàng Nói Gì</div>
+  <h2 class="section-title fade-in">Cảm Nhận <em>Thật</em></h2>
+
+  <div class="testimonial-track">
+    <div class="testimonial-card fade-in">
+      <p>Không gian ấm cúng, ánh đèn vàng nhẹ — mình ngồi cả buổi tối chỉ với một chai Chimay Xanh và cuốn sách. Đây đúng là nơi mình tìm kiếm từ lâu ở Hà Nội.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">T</div>
+        <div>
+          <div class="reviewer-name">Trần Minh Tuấn</div>
+          <div class="reviewer-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in">
+      <p>Đến đây với bạn bè, thử bộ tasting 4 loại bia Bỉ khác nhau. Nhân viên giới thiệu rất tường tận từng dòng bia, cảm giác như được học về văn hóa bia thật sự.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">L</div>
+        <div>
+          <div class="reviewer-name">Lê Thu Hương</div>
+          <div class="reviewer-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in">
+      <p>Pho mai Bỉ ghép với Rochefort 10 — trải nghiệm ẩm thực khó quên nhất từ trước đến nay. Đặt bàn trước là lựa chọn đúng đắn vì quán luôn full vào cuối tuần.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">N</div>
+        <div>
+          <div class="reviewer-name">Nguyễn Hoàng Nam</div>
+          <div class="reviewer-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo">Viking Beer</a>
+      <p>Lounge Bia Bỉ Thủ Công đầu tiên tại Hà Nội — nơi mỗi ly bia là một câu chuyện đáng được kể.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Điều Hướng</h4>
+      <a href="#home">Home</a>
+      <a href="#about">Về Chúng Tôi</a>
+      <a href="#booking">Đặt Bàn</a>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Hệ</h4>
+      <p>87 Đinh Tiên Hoàng<br>Hoàn Kiếm, Hà Nội<br><br>0919 000 195<br>hello@vikingbeer.vn</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Viking Beer Belgian Beer Lounge. All rights reserved.</span>
+    <span>Mở cửa 10:00 – 23:30 hàng ngày</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Đặt bàn thành công! Chúng tôi sẽ liên hệ sớm.</div>
+
+<!-- FLOATING CONTACT BUTTONS -->
+<div class="float-contact" id="floatContact">
+  <!-- Toggle button -->
+  <button class="float-toggle" id="floatToggle" onclick="toggleFloat()" aria-label="Liên hệ">
+    <span class="toggle-icon toggle-open">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </span>
+    <span class="toggle-icon toggle-close" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </span>
+  </button>
+ 
+  <!-- Zalo -->
+  <a class="float-btn float-zalo" href="https://zalo.me/0919000195" target="_blank" rel="noopener" aria-label="Chat Zalo">
+    <span class="float-label">Zalo</span>
+    <div class="float-icon">
+      <svg viewBox="0 0 48 48" width="26" height="26">
+        <rect width="48" height="48" rx="10" fill="#0068FF"/>
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+              font-family="Arial Black, sans-serif" font-weight="900"
+              font-size="15" fill="white" letter-spacing="-0.5">Zalo</text>
+      </svg>
+    </div>
+  </a>
+ 
+  <!-- Messenger -->
+  <a class="float-btn float-messenger" href="https://m.me/VikingBeer.vn" target="_blank" rel="noopener" aria-label="Chat Messenger">
+    <span class="float-label">Messenger</span>
+    <div class="float-icon">
+      <svg viewBox="0 0 48 48" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="msgGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0695FF"/>
+            <stop offset="100%" stop-color="#A334FA"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="10" fill="url(#msgGrad)"/>
+        <path d="M24 6C14.06 6 6 13.6 6 23c0 5.1 2.3 9.67 5.97 12.84L12 42l6.36-3.18C19.98 39.58 21.96 40 24 40c9.94 0 18-7.6 18-17S33.94 6 24 6zm1.8 22.9l-4.6-4.9-8.97 4.9 9.87-10.5 4.7 4.9 8.87-4.9-9.87 10.5z" fill="white"/>
+      </svg>
+    </div>
+  </a>
+</div>
+ 
+<style>
+  .float-contact {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+ 
+  /* child buttons hidden by default */
+  .float-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(12px) scale(0.85);
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .float-contact.open .float-btn {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .float-contact.open .float-zalo    { transition-delay: 0.08s; }
+  .float-contact.open .float-messenger { transition-delay: 0.14s; }
+ 
+  .float-label {
+    background: rgba(13,11,8,0.92);
+    color: var(--gold-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    border: 1px solid rgba(201,146,42,0.25);
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .float-btn:hover .float-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+ 
+  .float-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+    transition: transform 0.25s, box-shadow 0.25s;
+    flex-shrink: 0;
+  }
+  .float-btn:hover .float-icon {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  }
+ 
+  .float-zalo .float-icon    { background: #0068FF; }
+  .float-messenger .float-icon { background: linear-gradient(135deg,#A334FA,#0695FF); }
+ 
+  /* ping animation on icon */
+  .float-icon::after {
+    content: '';
+    position: absolute;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    opacity: 0;
+    animation: ping 2.4s ease-out infinite;
+  }
+  .float-zalo .float-icon::after    { color: #0068FF; }
+  .float-messenger .float-icon::after { color: #A334FA; }
+  @keyframes ping {
+    0%   { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+ 
+  /* Toggle button */
+  .float-toggle {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+    box-shadow: 0 4px 20px rgba(201,146,42,0.45);
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .float-toggle:hover {
+    background: var(--gold-light);
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(201,146,42,0.6);
+  }
+  .float-contact.open .float-toggle {
+    background: var(--dark-3);
+    color: var(--gold);
+    border: 1px solid rgba(201,146,42,0.35);
+  }
+ 
+  /* pulse on toggle when closed */
+  .float-contact:not(.open) .float-toggle::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    animation: pulse-ring 2s ease-out infinite;
+    opacity: 0;
+  }
+  @keyframes pulse-ring {
+    0%   { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+</style>
+ 
+<script>
+  function toggleFloat() {
+    const fc = document.getElementById('floatContact');
+    const open  = document.querySelector('.toggle-open');
+    const close = document.querySelector('.toggle-close');
+    fc.classList.toggle('open');
+    const isOpen = fc.classList.contains('open');
+    open.style.display  = isOpen ? 'none'  : 'inline';
+    close.style.display = isOpen ? 'inline': 'none';
+  }
+</script>
+
+
+<script>
+  // ── SLIDER ──
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  let timer;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    document.getElementById('slider').style.transform = `translateX(-${current * 100}vw)`;
+    resetTimer();
+  }
+  function nextSlide() { goTo(current + 1); }
+  function prevSlide() { goTo(current - 1); }
+  function resetTimer() { clearInterval(timer); timer = setInterval(nextSlide, 5500); }
+  resetTimer();
+
+  // ── SCROLL FADE IN ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── HEADER SHRINK ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').style.background =
+      window.scrollY > 60 ? 'rgba(13,11,8,0.97)' : 'rgba(13,11,8,0.85)';
+  });
+
+  // ── BOOKING SUBMIT ──
+  function submitBooking() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const date = document.getElementById('f-date').value;
+    const time = document.getElementById('f-time').value;
+    const guests = document.getElementById('f-guests').value;
+    if (!name || !phone || !date || !time || !guests) {
+      alert('Vui lòng điền đầy đủ thông tin bắt buộc.');
+      return;
+    }
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3800);
+    // reset
+    ['f-name','f-phone','f-date','f-time','f-note'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('f-guests').selectedIndex = 0;
+  }
+
+  // ── SMOOTH SCROLL FOR ANCHOR LINKS ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
